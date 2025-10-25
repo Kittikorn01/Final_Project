@@ -28,10 +28,7 @@ class BoardGameDetailScreen extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFFD6E8), // ชมพู
-                Color(0xFFC7D9FF), // ฟ้า
-              ],
+              colors: [Color(0xFFFFD6E8), Color(0xFFC7D9FF)],
             ),
           ),
           child: AppBar(
@@ -48,7 +45,6 @@ class BoardGameDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
-          // ช่องรายละเอียด
           _ColoredSectionCard(
             title: 'รายละเอียด',
             borderColor: cs.primaryContainer,
@@ -74,7 +70,6 @@ class BoardGameDetailScreen extends StatelessWidget {
 
           const SizedBox(height: 12),
 
-          // ช่องคำแนะนำ
           _ColoredSectionCard(
             title: 'คำแนะนำเกม',
             borderColor: cs.tertiaryContainer,
@@ -86,7 +81,6 @@ class BoardGameDetailScreen extends StatelessWidget {
         ],
       ),
 
-      // ปุ่มแก้ไขด้านล่าง
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -110,7 +104,6 @@ class BoardGameDetailScreen extends StatelessWidget {
   }
 }
 
-/// การ์ดแบบมีกรอบสี
 class _ColoredSectionCard extends StatelessWidget {
   const _ColoredSectionCard({
     required this.title,
@@ -127,12 +120,9 @@ class _ColoredSectionCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: cs.surface, // สีพื้นของการ์ด
+        color: cs.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: borderColor.withOpacity(0.9), // สีกรอบพาสเทล
-          width: 1.2,
-        ),
+        border: Border.all(color: borderColor.withOpacity(0.9), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -159,7 +149,6 @@ class _ColoredSectionCard extends StatelessWidget {
   }
 }
 
-/// แถวข้อความซ้าย-ขวา (ไม่มีไอคอน)
 class _TextRow extends StatelessWidget {
   const _TextRow({required this.label, required this.value});
 

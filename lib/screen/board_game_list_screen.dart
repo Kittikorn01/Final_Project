@@ -1,4 +1,3 @@
-// lib/board_game_list_screen.dart
 import 'package:flutter/material.dart';
 import 'package:project_final/providers/board_game_provider.dart';
 import 'package:project_final/screen/board_game_detail_screen.dart';
@@ -16,7 +15,6 @@ class _BoardGameListScreenState extends State<BoardGameListScreen> {
   @override
   void initState() {
     super.initState();
-    // โหลดข้อมูลครั้งแรก
     Future.microtask(() => context.read<BoardGameProvider>().initAndLoad());
   }
 
@@ -32,18 +30,17 @@ class _BoardGameListScreenState extends State<BoardGameListScreen> {
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFFD6E8), // ชมพู
-                Color(0xFFC7D9FF), // ฟ้า
-              ],
+              colors: [Color(0xFFFFD6E8), Color(0xFFC7D9FF)],
             ),
           ),
           child: AppBar(
             backgroundColor: Colors.transparent,
             foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
             elevation: 0,
+            centerTitle: true,
             title: const Text(
-              'Board Games',
+              'Board Game Catalog',
+
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ),
@@ -94,9 +91,8 @@ class _BoardGameListScreenState extends State<BoardGameListScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
 
                       children: [
-                        // ด้านซ้าย: ครอบไอคอนด้วย Center หรือ Align
                         SizedBox(
-                          height: 64, // ความสูงเท่ากับการ์ดโดยประมาณ
+                          height: 64,
                           child: Center(
                             child: Icon(
                               Icons.casino_rounded,
@@ -106,7 +102,7 @@ class _BoardGameListScreenState extends State<BoardGameListScreen> {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        // ด้านขวา: ข้อมูล
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,14 +138,11 @@ class _BoardGameListScreenState extends State<BoardGameListScreen> {
                             ],
                           ),
                         ),
-                        // ปุ่มลบเล็ก ๆ มุมขวา
+
                         IconButton(
                           icon: const Icon(Icons.delete_outline),
                           color: Colors.grey[600],
-                          onPressed: () => _confirmDelete(
-                            context,
-                            bg,
-                          ), // 👈 เรียกฟังก์ชันด้านล่าง
+                          onPressed: () => _confirmDelete(context, bg),
                         ),
                       ],
                     ),

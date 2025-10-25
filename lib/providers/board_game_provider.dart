@@ -1,4 +1,3 @@
-// lib/board_game_provider.dart
 import 'package:flutter/foundation.dart';
 import 'package:project_final/db.dart';
 import 'package:project_final/models/board_game.dart';
@@ -42,7 +41,6 @@ class BoardGameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // helper (ไว้ใช้ในหน้าอื่น)
   BoardGame? findById(int id) {
     try {
       return _items.firstWhere((e) => e.id == id);
@@ -51,7 +49,6 @@ class BoardGameProvider extends ChangeNotifier {
     }
   }
 
-  // (เผื่อในหน้า Add/Edit ต่อไป)
   Future<int> insert(BoardGame bg) async {
     final db = await AppDatabase.instance.database;
     final id = await db.insert('board_games', bg.toMap());

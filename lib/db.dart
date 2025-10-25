@@ -1,4 +1,3 @@
-// lib/db.dart
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as p;
 
@@ -8,8 +7,7 @@ class AppDatabase {
 
   static const _dbName = 'board_game_catalog.db';
 
-  // ⬇️ สำคัญ: เพิ่มเวอร์ชัน เมื่อมีการเปลี่ยน schema
-  static const _dbVersion = 2; // เดิม 1 → เปลี่ยนเป็น 2
+  static const _dbVersion = 2;
 
   Database? _db;
 
@@ -44,7 +42,6 @@ class AppDatabase {
       );
     ''');
 
-    // seed (จะใส่หรือไม่ใส่ก็ได้)
     await db.insert('board_games', {
       'title': 'Catan',
       'min_players': 3,
@@ -66,7 +63,6 @@ class AppDatabase {
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    // ✅ เพิ่มคอลัมน์ใหม่แบบไม่ลบข้อมูลเดิม
     if (oldVersion < 2) {
       await db.execute('ALTER TABLE board_games ADD COLUMN note TEXT;');
     }

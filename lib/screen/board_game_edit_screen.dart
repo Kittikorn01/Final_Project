@@ -1,4 +1,3 @@
-// lib/screens/board_game_edit_screen.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/board_game.dart';
@@ -6,7 +5,7 @@ import '../providers/board_game_provider.dart';
 
 class BoardGameEditScreen extends StatefulWidget {
   const BoardGameEditScreen({super.key, this.id});
-  final int? id; // null = add, not null = edit
+  final int? id;
 
   @override
   State<BoardGameEditScreen> createState() => _BoardGameEditScreenState();
@@ -21,7 +20,7 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
   final _categoryCtrl = TextEditingController();
   final _ratingCtrl = TextEditingController();
   final _playTimeCtrl = TextEditingController();
-  final _noteCtrl = TextEditingController(); // ✅ กล่องคำแนะนำ
+  final _noteCtrl = TextEditingController();
 
   bool _loadedInitial = false;
 
@@ -33,7 +32,7 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
     _categoryCtrl.dispose();
     _ratingCtrl.dispose();
     _playTimeCtrl.dispose();
-    _noteCtrl.dispose(); // ✅
+    _noteCtrl.dispose();
     super.dispose();
   }
 
@@ -42,7 +41,6 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
     final provider = context.watch<BoardGameProvider>();
     final isEdit = widget.id != null;
 
-    // โหลดค่าเดิมใส่ฟอร์มตอนเข้าโหมดแก้ไข
     if (isEdit && !_loadedInitial) {
       final bg = provider.findById(widget.id!);
       if (bg != null) {
@@ -52,7 +50,7 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
         _categoryCtrl.text = bg.category;
         _ratingCtrl.text = bg.rating.toString();
         _playTimeCtrl.text = bg.playTimeMinutes.toString();
-        _noteCtrl.text = bg.note ?? ''; // ✅
+        _noteCtrl.text = bg.note ?? '';
       }
       _loadedInitial = true;
     }
@@ -64,10 +62,7 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFFFFD6E8), // ชมพู
-                Color(0xFFC7D9FF), // ฟ้า
-              ],
+              colors: [Color(0xFFFFD6E8), Color(0xFFC7D9FF)],
             ),
           ),
           child: AppBar(
@@ -165,7 +160,6 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
             ),
             const SizedBox(height: 12),
 
-            // ✅ ช่อง "คำแนะนำเกม"
             TextFormField(
               controller: _noteCtrl,
               maxLines: 3,
@@ -225,14 +219,14 @@ class _BoardGameEditScreenState extends State<BoardGameEditScreen> {
     }
 
     final bg = BoardGame(
-      id: widget.id, // null = add, not null = edit
+      id: widget.id,
       title: _titleCtrl.text.trim(),
       minPlayers: minP,
       maxPlayers: maxP,
       category: _categoryCtrl.text.trim(),
       rating: rating,
       playTimeMinutes: playTime,
-      note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(), // ✅
+      note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
     );
 
     if (widget.id == null) {

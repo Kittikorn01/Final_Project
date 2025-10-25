@@ -1,4 +1,3 @@
-// lib/models/board_game.dart
 class BoardGame {
   int? id;
   String title;
@@ -7,7 +6,7 @@ class BoardGame {
   String category;
   double rating;
   int playTimeMinutes;
-  String? note; // ✅ คำแนะนำเกม (nullable)
+  String? note;
 
   BoardGame({
     this.id,
@@ -17,7 +16,7 @@ class BoardGame {
     required this.category,
     required this.rating,
     required this.playTimeMinutes,
-    this.note, // ✅
+    this.note,
   });
 
   Map<String, dynamic> toMap() {
@@ -29,7 +28,7 @@ class BoardGame {
       'category': category,
       'rating': rating,
       'play_time_minutes': playTimeMinutes,
-      'note': note, // ✅
+      'note': note,
     };
   }
 
@@ -42,7 +41,7 @@ class BoardGame {
       category: map['category'] as String,
       rating: (map['rating'] as num).toDouble(),
       playTimeMinutes: map['play_time_minutes'] as int,
-      note: map['note'] as String?, // ✅
+      note: map['note'] as String?,
     );
   }
 }
